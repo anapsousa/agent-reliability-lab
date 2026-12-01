@@ -106,3 +106,9 @@ The 10% rule sent the next step to the judge over all 467; it ran in ten fresh c
 Against the adjudicated labels it caught **0 of 2** assertions (2 positives cannot qualify it; 2 of 2
 has a Wilson lower bound of 34%), so the 90% bar is missed again and nothing is re-scored. Report:
 `../../reports/stance-judge-all-467-2026-11-28.md`; verdicts in `../stance-all-2026-11-27/`.
+
+## Sheet for the UNRELATED passages, 2026-12-01
+
+`../stance-all-2026-11-27/sheet/` is a blind four-option sheet of the 36 unlabelled passages the
+judge called UNRELATED (33 are the "$199/month" claim) plus 9 decoys. Built, not labelled; nothing
+re-scored. Report: `../../reports/stance-judge-unrelated-sheet-2026-12-01.md`.

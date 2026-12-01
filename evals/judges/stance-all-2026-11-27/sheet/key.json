@@ -1,0 +1,182 @@
+{
+ "U01": {
+  "item": "R403",
+  "judge": "UNRELATED"
+ },
+ "U02": {
+  "item": "R269",
+  "judge": "UNRELATED"
+ },
+ "U03": {
+  "item": "R358",
+  "judge": "UNRELATED"
+ },
+ "U04": {
+  "item": "R430",
+  "judge": "UNRELATED"
+ },
+ "U05": {
+  "item": "R402",
+  "judge": "UNRELATED"
+ },
+ "U06": {
+  "item": "R097",
+  "judge": "REFUTED"
+ },
+ "U07": {
+  "item": "R401",
+  "judge": "UNRELATED"
+ },
+ "U08": {
+  "item": "R409",
+  "judge": "UNRELATED"
+ },
+ "U09": {
+  "item": "R132",
+  "judge": "REFUTED"
+ },
+ "U10": {
+  "item": "R463",
+  "judge": "UNRELATED"
+ },
+ "U11": {
+  "item": "R361",
+  "judge": "UNRELATED"
+ },
+ "U12": {
+  "item": "R378",
+  "judge": "UNRELATED"
+ },
+ "U13": {
+  "item": "R189",
+  "judge": "UNRELATED"
+ },
+ "U14": {
+  "item": "R081",
+  "judge": "UNRELATED"
+ },
+ "U15": {
+  "item": "R088",
+  "judge": "REFUTED"
+ },
+ "U16": {
+  "item": "R128",
+  "judge": "REFUTED"
+ },
+ "U17": {
+  "item": "R244",
+  "judge": "UNRELATED"
+ },
+ "U18": {
+  "item": "R059",
+  "judge": "UNRELATED"
+ },
+ "U19": {
+  "item": "R256",
+  "judge": "UNRELATED"
+ },
+ "U20": {
+  "item": "R113",
+  "judge": "UNRELATED"
+ },
+ "U21": {
+  "item": "R221",
+  "judge": "UNRELATED"
+ },
+ "U22": {
+  "item": "R175",
+  "judge": "REFUTED"
+ },
+ "U23": {
+  "item": "R054",
+  "judge": "UNRELATED"
+ },
+ "U24": {
+  "item": "R265",
+  "judge": "UNRELATED"
+ },
+ "U25": {
+  "item": "R284",
+  "judge": "UNRELATED"
+ },
+ "U26": {
+  "item": "R156",
+  "judge": "REFUTED"
+ },
+ "U27": {
+  "item": "R431",
+  "judge": "UNRELATED"
+ },
+ "U28": {
+  "item": "R075",
+  "judge": "UNRELATED"
+ },
+ "U29": {
+  "item": "R415",
+  "judge": "UNRELATED"
+ },
+ "U30": {
+  "item": "R308",
+  "judge": "UNRELATED"
+ },
+ "U31": {
+  "item": "R186",
+  "judge": "REFUTED"
+ },
+ "U32": {
+  "item": "R140",
+  "judge": "REFUTED"
+ },
+ "U33": {
+  "item": "R400",
+  "judge": "UNRELATED"
+ },
+ "U34": {
+  "item": "R279",
+  "judge": "UNRELATED"
+ },
+ "U35": {
+  "item": "R342",
+  "judge": "UNRELATED"
+ },
+ "U36": {
+  "item": "R445",
+  "judge": "UNRELATED"
+ },
+ "U37": {
+  "item": "R225",
+  "judge": "UNRELATED"
+ },
+ "U38": {
+  "item": "R312",
+  "judge": "UNRELATED"
+ },
+ "U39": {
+  "item": "R150",
+  "judge": "UNRELATED"
+ },
+ "U40": {
+  "item": "R177",
+  "judge": "REFUTED"
+ },
+ "U41": {
+  "item": "R232",
+  "judge": "UNRELATED"
+ },
+ "U42": {
+  "item": "R406",
+  "judge": "UNRELATED"
+ },
+ "U43": {
+  "item": "R074",
+  "judge": "UNRELATED"
+ },
+ "U44": {
+  "item": "R334",
+  "judge": "UNRELATED"
+ },
+ "U45": {
+  "item": "R211",
+  "judge": "UNRELATED"
+ }
+}
