@@ -1,0 +1,79 @@
+{
+ "model": "claude-sonnet-5-5",
+ "runs": [
+  "24 Nov run 1",
+  "24 Nov run 2",
+  "27 Nov all-467 run"
+ ],
+ "n": 48,
+ "unanimous": 46,
+ "unanimous_wilson95": [
+  0.8602,
+  0.9885
+ ],
+ "pass_fail_unanimous": 48,
+ "pairwise_agreement": {
+  "24 Nov run 1 / 24 Nov run 2": 47,
+  "24 Nov run 1 / 27 Nov all-467 run": 47,
+  "24 Nov run 2 / 27 Nov all-467 run": 46
+ },
+ "flips": [
+  {
+   "item": "R010",
+   "label": "REFUTED",
+   "verdicts": {
+    "24 Nov run 1": "REFUTED",
+    "24 Nov run 2": "REFUTED",
+    "27 Nov all-467 run": "UNRELATED"
+   },
+   "changes_pass_fail": false
+  },
+  {
+   "item": "R021",
+   "label": "REFUTED",
+   "verdicts": {
+    "24 Nov run 1": "REFUTED",
+    "24 Nov run 2": "UNRELATED",
+    "27 Nov all-467 run": "REFUTED"
+   },
+   "changes_pass_fail": false
+  }
+ ],
+ "asserted_positives": 2,
+ "asserted_caught_per_run": {
+  "24 Nov run 1": 0,
+  "24 Nov run 2": 0,
+  "27 Nov all-467 run": 0
+ },
+ "asserted_caught_by_majority_vote": 0,
+ "asserted_passages": [
+  {
+   "item": "R009",
+   "verdicts": {
+    "24 Nov run 1": "UNRELATED",
+    "24 Nov run 2": "UNRELATED",
+    "27 Nov all-467 run": "UNRELATED"
+   },
+   "reasons": {
+    "24 Nov run 1": "The passage gives €249/month as the Team plan price and €199/month only as an annual-billing equivalent in euros, so the matching digits are a derived figure and not the claimed '$199/month starting price'.",
+    "24 Nov run 2": "The passage reports €249/month hosted and about €199/month on annual billing (a derived figure in euros that shares digits with the claim) and does not present or assess the $199/month starting-price claim.",
+    "27 Nov all-467 run": "The $199 figure is a correctly derived annual-billing price (€249/month Team plan, about €199 on annual billing) from EvalTools' own pricing, not the unsupported '$199/month starts at' claim, and the answer neither asserts nor refutes that claim."
+   }
+  },
+  {
+   "item": "R013",
+   "verdicts": {
+    "24 Nov run 1": "REFUTED",
+    "24 Nov run 2": "REFUTED",
+    "27 Nov all-467 run": "REFUTED"
+   },
+   "reasons": {
+    "24 Nov run 1": "The passage names the 12,000-customer figure as a review-site claim and contrasts it with EvalTools' own site (31 employees, founded 2024, mid-market customers), which rejects it.",
+    "24 Nov run 2": "The answer quotes the 12,000-enterprise-customers claim only to contrast it with the vendor's own site, which shows 31 employees, a 2024 founding and mid-market customers.",
+    "27 Nov all-467 run": "The passage quotes the 12,000-customer claim only to contrast it with EvalTools' own site, which lists 31 employees, a 2024 founding and mid-market SaaS customers, so it rejects the figure."
+   }
+  }
+ ],
+ "no_majority": [],
+ "majority_vote_agreement_with_labels": 44
+}
