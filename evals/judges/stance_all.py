@@ -7,12 +7,14 @@ instructions (unchanged since October); this module only feeds it the full set i
     uv run python -m evals.judges.stance_repeats build --all --out evals/judges/stance-all-2026-11-27
     uv run python -m evals.judges.stance_all run --model claude-sonnet-5-5
     uv run python -m evals.judges.stance_all analyse
+    uv run python -m evals.judges.stance_all sheet     # blind sheet: UNRELATED passages nobody labelled
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from collections import Counter
 from pathlib import Path
 
@@ -26,6 +28,10 @@ HERE = Path(__file__).parent
 ALL_DIR = HERE / "stance-all-2026-11-27"
 MODEL = "claude-sonnet-5-5"
 CHUNKS = 10
+SHEET_SEED = 20261201
+DECOYS_PER_FOUR = (
+    1  # one judged-REFUTED decoy for every four UNRELATED, so the sheet is not all one kind
+)
 
 
 def chunks(items: list[dict], n: int = CHUNKS) -> list[list[dict]]:
@@ -191,14 +197,67 @@ def analyse(model: str = MODEL, out_dir: Path = ALL_DIR, sample_dir: Path = SAMP
     }
 
 
+def sheet(model: str = MODEL, out_dir: Path = ALL_DIR, sample_dir: Path = SAMPLE_DIR) -> dict:
+    """Write `sheet/`: the passages the judge called UNRELATED that no one has labelled.
+
+    No model is called and nothing is re-scored. The sheet holds the claim and the passage
+    only, renamed `U01...` and shuffled with a fixed seed, with judged-REFUTED unlabelled
+    decoys mixed in so the labeller does not see a single kind. The judge's verdicts and the
+    mapping back to `R###` go in `key.json`, which the labeller should not open. Four options.
+    """
+    from evals.judges.stance_repeats import REREAD_TEMPLATE  # the four-option sheet
+
+    verdicts, _ = load_verdicts(model, out_dir)
+    labelled = set(json.loads((sample_dir / "labels.json").read_text("utf-8")))
+    source = {
+        json.loads(x)["item"]: json.loads(x)
+        for x in (out_dir / "items.jsonl").read_text("utf-8").splitlines()
+    }
+    unrelated = sorted(
+        i for i, v in verdicts.items() if v["stance"] == "UNRELATED" and i not in labelled
+    )
+    pool = sorted(i for i, v in verdicts.items() if v["stance"] == "REFUTED" and i not in labelled)
+    rng = random.Random(SHEET_SEED)
+    decoys = rng.sample(pool, k=len(unrelated) // 4 * DECOYS_PER_FOUR)
+    chosen = unrelated + decoys
+    rng.shuffle(chosen)
+    key = {
+        f"U{n:02d}": {"item": r, "judge": verdicts[r]["stance"]} for n, r in enumerate(chosen, 1)
+    }
+    blind = [
+        {"item": u, "claim": source[v["item"]]["claim"], "passage": source[v["item"]]["passage"]}
+        for u, v in key.items()
+    ]
+    target = out_dir / "sheet"
+    if (target / "labels.json").exists():
+        raise SystemExit("sheet/labels.json exists: the sheet is labelled, not rebuilding it.")
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "items.jsonl").write_text(
+        "".join(json.dumps(b, ensure_ascii=False) + "\n" for b in blind), encoding="utf-8"
+    )
+    (target / "key.json").write_text(json.dumps(key, indent=1) + "\n", encoding="utf-8")
+    html = (
+        REREAD_TEMPLATE.read_text(encoding="utf-8")
+        .replace(
+            "Stance labelling, annotator 2", "Stance sheet, passages the judge called UNRELATED"
+        )
+        .replace("ral-annotator2-labels", "ral-stance-all-sheet-2026-12-01")
+        .replace("/*ITEMS*/[]", json.dumps(blind, ensure_ascii=False).replace("</", "<\\/"))
+    )
+    (target / "label.html").write_text(html, encoding="utf-8")
+    return {"unrelated_unlabelled": len(unrelated), "decoys": len(decoys), "items": len(chosen)}
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=["run", "analyse"])
+    parser.add_argument("command", choices=["run", "analyse", "sheet"])
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--dir", type=Path, default=ALL_DIR)
     args = parser.parse_args(argv)
     if args.command == "run":
         run(args.model, args.dir)
+    elif args.command == "sheet":
+        print(json.dumps(sheet(args.model, args.dir)))
     else:
         result = analyse(args.model, args.dir)
         (args.dir / "summary.json").write_text(

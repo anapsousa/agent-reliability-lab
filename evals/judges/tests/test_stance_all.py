@@ -46,3 +46,40 @@ def test_run_writes_one_file_per_chunk_and_never_redoes_a_finished_one(tmp_path)
     assert len(calls) == first
     verdicts, used = sa.load_verdicts("m", tmp_path)
     assert len(verdicts) == 25 and used == ["m"]
+
+
+def test_the_sheet_is_the_unlabelled_unrelated_plus_decoys_and_hides_the_judge(tmp_path):
+    out = tmp_path / "all"
+    out.mkdir()
+    (out / "items.jsonl").write_text(
+        "".join(
+            json.dumps({"item": f"R{n:03d}", "claim": "c", "passage": f"p{n}"}) + "\n"
+            for n in range(1, 13)
+        ),
+        encoding="utf-8",
+    )
+    stances = ["UNRELATED"] * 4 + ["REFUTED"] * 8
+    (out / "judge-m-run01.json").write_text(
+        json.dumps(
+            {
+                "chunk": 1,
+                "models_used": ["m"],
+                "verdicts": {
+                    f"R{n:03d}": {"stance": s, "reason": ""} for n, s in enumerate(stances, 1)
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    sample = tmp_path / "sample"
+    sample.mkdir()
+    (sample / "labels.json").write_text(json.dumps({"R001": "REFUTED", "R012": "REFUTED"}))
+    result = sa.sheet("m", out, sample)
+    assert result["unrelated_unlabelled"] == 3 and result["items"] == 3 + result["decoys"]
+    key = json.loads((out / "sheet" / "key.json").read_text("utf-8"))
+    assert "R001" not in {v["item"] for v in key.values()}  # labelled passages stay out
+    assert sum(v["judge"] == "UNRELATED" for v in key.values()) == 3
+    blind = (out / "sheet" / "items.jsonl").read_text("utf-8")
+    assert "UNRELATED" not in blind and "R0" not in blind  # no verdict, no original id
+    html = (out / "sheet" / "label.html").read_text("utf-8")
+    assert "UNRELATED" in html  # the template's option, not a verdict
