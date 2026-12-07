@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Eval harness, red-team suites and traces for agents under test."
 requires-python = ">=3.12"
 dependencies = [
-    "inspect-ai>=0.3.252",
+    "inspect-ai>=0.3.292",
     "anthropic>=0.40.0",
     "pandas>=2.2.0",
     "pyyaml>=6.0",
