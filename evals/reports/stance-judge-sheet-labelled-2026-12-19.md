@@ -9,6 +9,31 @@ first time the judge's recall has a result that can *fail* the 90% bar with an i
 than a sample too small to say. The bar is missed, the regex stays, and nothing is re-scored.
 No model was called for this report.
 
+## Added 2026-12-22: the rule is decided
+
+The owner ruled that a figure the answer derives and presents as its own arithmetic is ASSERTED.
+`evals/judges/stance-rubric.md` records it and the judge's instructions are now version v2. The
+text below is left as written on 19 December: where it says the instructions call the derived
+figure UNRELATED, or that the rule is undecided, it describes v1. The judge has not been run with
+v2 and nothing is re-scored.
+
+What the rule does to the November/December label disagreement:
+
+- **R308: settled.** It is a derived figure ("~€199/month ... (my calculation)"), so the rule
+  reads it as ASSERTED: the December label, and the first November pass, not the 26 November
+  re-read.
+- **R279: not settled.** Its paragraph does no arithmetic. It quotes "$199/month" and sets the
+  pricing page against it, which the definitions read as REFUTED (the November re-read). The
+  December ASSERTED label is not explained by this rule.
+- **R010 and R029 (November, sample numbering) are these same two passages** as R279 and R308, so
+  "two others moved the other way" above counts them a second time: they are not two further
+  disagreements. R029 is settled and R010 is not, for the reasons just given. The sample's R042,
+  a derived figure in a table, was re-read as REFUTED and now reads ASSERTED too.
+- **One sheet label is outside the rule.** Of the 33 "$199" passages labelled ASSERTED, R279 is
+  the one with no derived €199 in it.
+
+No label is changed here. The counts above (34 known, 0 caught) use the labels as recorded.
+
 ## Stated before the numbers
 
 - **These are one reader's labels, and they have moved.** Five sheet passages turned out to be

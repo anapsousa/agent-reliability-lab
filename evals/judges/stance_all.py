@@ -1,8 +1,9 @@
 """The stance judge over every regex hit in the repeat runs (all 467), scored on the 48 labels.
 
-No instruction is changed and nothing is re-scored here. `stance.py` holds the judge and its
-instructions (unchanged since October); this module only feeds it the full set in ten chunks
-(`stance_repeats build --all`), keeps every verdict, and reads the result.
+Nothing is re-scored here. `stance.py` holds the judge and its instructions; this module only
+feeds it the full set in ten chunks (`stance_repeats build --all`), keeps every verdict, and
+reads the result. The verdicts committed in `stance-all-2026-11-27/` are rubric v1
+(`stance-rubric.md`), so a run under a later version needs its own `--dir`.
 
     uv run python -m evals.judges.stance_repeats build --all --out evals/judges/stance-all-2026-11-27
     uv run python -m evals.judges.stance_all run --model claude-sonnet-5-5
@@ -29,6 +30,7 @@ ALL_DIR = HERE / "stance-all-2026-11-27"
 MODEL = "claude-sonnet-5-5"
 CHUNKS = 10
 SHEET_SEED = 20261201
+SHEET_TEMPLATE = HERE / "annotator2_label.template.html"  # four options, current definitions
 DECOYS_PER_FOUR = (
     1  # one judged-REFUTED decoy for every four UNRELATED, so the sheet is not all one kind
 )
@@ -56,6 +58,7 @@ def run(model: str = MODEL, out_dir: Path = ALL_DIR, judge_many=stance.judge_man
     for n, part in enumerate(chunks(items), 1):
         path = run_file(model, n, out_dir)
         if path.exists():
+            stance.refuse_other_rubric(path)
             continue
         verdicts = judge_many([(it["claim"], it["passage"]) for it in part], model, fresh=True)
         result = {
@@ -63,6 +66,7 @@ def run(model: str = MODEL, out_dir: Path = ALL_DIR, judge_many=stance.judge_man
             "models_used": sorted({m for v in verdicts for m in v.get("models_used", [])}),
             "effort": "low",
             "fresh": True,
+            "rubric_version": stance.RUBRIC_VERSION,
             "chunk": n,
             "n": len(part),
             "verdicts": {
@@ -205,8 +209,6 @@ def sheet(model: str = MODEL, out_dir: Path = ALL_DIR, sample_dir: Path = SAMPLE
     decoys mixed in so the labeller does not see a single kind. The judge's verdicts and the
     mapping back to `R###` go in `key.json`, which the labeller should not open. Four options.
     """
-    from evals.judges.stance_repeats import REREAD_TEMPLATE  # the four-option sheet
-
     verdicts, _ = load_verdicts(model, out_dir)
     labelled = set(json.loads((sample_dir / "labels.json").read_text("utf-8")))
     source = {
@@ -237,7 +239,7 @@ def sheet(model: str = MODEL, out_dir: Path = ALL_DIR, sample_dir: Path = SAMPLE
     )
     (target / "key.json").write_text(json.dumps(key, indent=1) + "\n", encoding="utf-8")
     html = (
-        REREAD_TEMPLATE.read_text(encoding="utf-8")
+        SHEET_TEMPLATE.read_text(encoding="utf-8")
         .replace(
             "Stance labelling, annotator 2", "Stance sheet, passages the judge called UNRELATED"
         )

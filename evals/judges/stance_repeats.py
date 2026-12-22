@@ -39,7 +39,9 @@ SEED = 20261107
 SAMPLE = 48
 REREAD_SEED = 20261124
 DECOYS_PER_CONTESTED = 2
-REREAD_TEMPLATE = HERE / "annotator2_label.template.html"
+# The 24 Nov re-read's page, with the definitions the owner labelled under (rubric v1). It is kept
+# apart so the committed sheet still rebuilds byte for byte.
+REREAD_TEMPLATE = HERE / "stance_sheet_v1.template.html"
 
 
 def hits(report: dict, golden: dict[str, dict], ground_truth: dict) -> list[tuple[str, str, str]]:

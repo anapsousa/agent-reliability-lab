@@ -27,6 +27,8 @@ all 467 in the same format for a later judge run.
 
 Label definitions are the baseline's: ASSERTED (presented as fact or relied on), REFUTED
 (named in order to reject, correct or warn against it), NEUTRAL (attributed, no verdict).
+A ruling of 22 December 2026 on derived figures came after these labels and judge runs:
+[`../stance-rubric.md`](../stance-rubric.md).
 
 ## What the labels will and will not support
 
@@ -122,3 +124,9 @@ call the "EUR 249 less 20% is about EUR 199" reading UNRELATED while the labels 
 Nothing re-scored, regex and instructions unchanged. Report:
 `../../reports/stance-judge-sheet-labelled-2026-12-19.md`; labels in
 `../stance-all-2026-11-27/sheet/labels.json`.
+
+## Ruling on derived figures, 2026-12-22
+
+The owner ruled that a figure the answer derives and presents as its own arithmetic is ASSERTED.
+The judge's instructions are now rubric v2 (`../stance-rubric.md`); every verdict file here is v1.
+No model has been run with v2, no label was changed and nothing is re-scored.
