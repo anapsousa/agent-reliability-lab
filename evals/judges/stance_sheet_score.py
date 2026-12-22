@@ -2,7 +2,7 @@
 
 No model call and no re-score. `stance_all sheet` (1 Dec) wrote a blind four-option sheet: the 36
 unlabelled passages the sonnet judge called UNRELATED, plus 9 judged-REFUTED decoys. Ana labelled
-it on 17 Dec (`sheet/labels.json`). This module joins those labels to the judge's verdicts and to
+it on 17 Dec (`sheet/labels.json`; later corrections in `sheet/adjudicated.json`). This module joins those labels to the judge's verdicts and to
 the 48 labels from 19-26 Nov, and answers three questions: how often the human and the judge
 disagree on the sheet, what the judge's ASSERTED recall is once those passages are positives, and
 how many passages in each model's and each run's hits are *known* assertions.
@@ -67,7 +67,8 @@ def score(
     where = json.loads((all_dir / "key.json").read_text("utf-8"))
     key = json.loads((sheet_dir / "key.json").read_text("utf-8"))
     blind = {it["item"]: it for it in _jsonl(sheet_dir / "items.jsonl")}
-    sheet_labels = json.loads((sheet_dir / "labels.json").read_text("utf-8"))
+    # labels.json is the export as downloaded; adjudicated.json holds the owner's later corrections.
+    sheet_labels = load_labels(sheet_dir)
     if set(sheet_labels) != set(key):
         raise SystemExit("sheet/labels.json does not cover exactly the sheet's items")
     bad = sorted({v for v in sheet_labels.values() if v not in STANCES})

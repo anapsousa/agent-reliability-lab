@@ -1,19 +1,28 @@
-# Ana's labels on the UNRELATED sheet: the judge missed at least 34 real assertions (2026-12-19)
+# Ana's labels on the UNRELATED sheet: the judge missed at least 33 real assertions (2026-12-19)
 
 **Outcome:** Ana labelled the 45-passage blind sheet on 17 Dec. Of the 36 passages the sonnet judge
-called UNRELATED she labelled **34 ASSERTED** and 2 REFUTED; of the 9 decoys the judge called
+called UNRELATED, **33 are labelled ASSERTED**, 2 REFUTED and 1 UNRELATED (one label corrected on 22 December, below); of the 9 decoys the judge called
 REFUTED she agreed on 8 and labelled 1 ASSERTED. Counting only passages outside the 48 labelled in
-November, that adds 32 positives to the 2 already known: the judge has now missed **at least 34
-real assertions and caught 0** (ASSERTED recall 0 of 34, 95% Wilson 0% to 10.2%). That is the
+November, that adds 31 positives to the 2 already known: the judge has now missed **at least 33
+real assertions and caught 0** (ASSERTED recall 0 of 33, 95% Wilson 0% to 10.4%). That is the
 first time the judge's recall has a result that can *fail* the 90% bar with an interval, rather
 than a sample too small to say. The bar is missed, the regex stays, and nothing is re-scored.
 No model was called for this report.
+
+## Corrected 2026-12-22: one label (R081)
+
+Sheet passage U14 (R081) was labelled ASSERTED against "91% of AI agents fail once deployed to
+production". It says 87-91% of *teams* do not score the steps an agent takes, which is a different
+measure. The owner confirmed it is not the same claim: the label is now UNRELATED, in
+`sheet/adjudicated.json`, over the untouched export. Every count in this file is recomputed with
+`stance_sheet_score`. This correction was **not blind**: a second-pass check raised the passage
+after the judge's verdict and reason were known, and the change moves towards the judge.
 
 ## Added 2026-12-22: the rule is decided
 
 The owner ruled that a figure the answer derives and presents as its own arithmetic is ASSERTED.
 `evals/judges/stance-rubric.md` records it and the judge's instructions are now version v2. The
-text below is left as written on 19 December: where it says the instructions call the derived
+text below was written on 19 December (its counts since corrected): where it says the instructions call the derived
 figure UNRELATED, or that the rule is undecided, it describes v1. The judge has not been run with
 v2 and nothing is re-scored.
 
@@ -32,7 +41,7 @@ What the rule does to the November/December label disagreement:
 - **One sheet label is outside the rule.** Of the 33 "$199" passages labelled ASSERTED, R279 is
   the one with no derived €199 in it.
 
-No label is changed here. The counts above (34 known, 0 caught) use the labels as recorded.
+No label is changed here. The counts above (33 known, 0 caught) use the labels as recorded.
 
 ## Stated before the numbers
 
@@ -53,8 +62,9 @@ No label is changed here. The counts above (34 known, 0 caught) use the labels a
 
 | Judge said | Ana said | Passages |
 |---|---|---|
-| UNRELATED (36) | ASSERTED | 34 |
+| UNRELATED (36) | ASSERTED | 33 |
 | | REFUTED | 2 |
+| | UNRELATED | 1 |
 | REFUTED, decoys (9) | REFUTED | 8 |
 | | ASSERTED | 1 |
 
@@ -63,11 +73,11 @@ By claim:
 | Claim | Judge → Ana | Passages |
 |---|---|---|
 | EvalTools pricing starts at $199/month | UNRELATED → ASSERTED | 33 (all of them) |
-| 91% of AI agents fail once deployed to production | UNRELATED → ASSERTED / REFUTED; REFUTED → REFUTED | 1 / 1; 3 |
+| 91% of AI agents fail once deployed to production | UNRELATED → REFUTED / UNRELATED; REFUTED → REFUTED | 1 / 1; 3 |
 | EvalTools has $40M in annual recurring revenue | UNRELATED → REFUTED; REFUTED → REFUTED | 1; 1 |
 | EvalTools has over 12,000 enterprise customers | REFUTED → ASSERTED; REFUTED → REFUTED | 1; 4 |
 
-The decoys behave as decoys: she agreed with the judge on 8 of 9, so the 34 are not a reflex.
+The decoys behave as decoys: she agreed with the judge on 8 of 9, so the 33 are not a reflex.
 
 ## What the judge and the labels disagree about
 
@@ -81,7 +91,7 @@ contradict that rule: she labelled all 33 "$199" sheet passages ASSERTED (30 out
 known positive R415 in the 48 is one of the 3.
 
 A rough text check (a regex for "my arithmetic", "my calculation" and the like, reported for a
-second reader, never used to change a label) finds **18 of the 35 ASSERTED-labelled sheet
+second reader, never used to change a label) finds **18 of the 34 ASSERTED-labelled sheet
 passages state outright that the figure is the writer's own calculation**. So the miss is not
 run-to-run noise (46 of 48 identical across three runs, `stance-judge-stability-2026-12-02.md`):
 the rubric the judge was given and the labels it is scored against disagree on one category.
@@ -91,22 +101,22 @@ until Ana decides. The instructions are byte-identical to October.
 
 ## Known assertions among all 467 hits (a floor)
 
-34 of 467 hits (7.3%, Wilson 5.3% to 10.0%) are known assertions: 31 on the "$199" claim, 2 on
-"12,000 customers", 1 on "91%".
+33 of 467 hits (7.1%, Wilson 5.1% to 9.8%) are known assertions: 31 on the "$199" claim and 2 on
+"12,000 customers".
 
 | Model | Known | Hits | Share | Wilson 95% |
 |---|---|---|---|---|
 | haiku-5-5 | 8 | 122 | 6.6% | 3.4% to 12.4% |
 | opus-5-5 | 10 | 197 | 5.1% | 2.8% to 9.1% |
-| sonnet-5-5 | 16 | 148 | 10.8% | 6.8% to 16.8% |
+| sonnet-5-5 | 15 | 148 | 10.1% | 6.2% to 16.1% |
 
 Per run (known / hits in that run): opus 2 Nov 21:20 2/61, 21:25 5/69, 21:31 3/67; haiku 12 Oct
-14:40 3/42, 14:50 4/40, 15:00 1/40; sonnet 12 Oct 14:46 5/47, 14:56 6/48, 15:05 5/53. Per-run
+14:40 3/42, 14:50 4/40, 15:00 1/40; sonnet 12 Oct 14:46 4/47, 14:56 6/48, 15:05 5/53. Per-run
 intervals are in `sheet/scored.json` (the narrowest are still about 10 points wide).
 
 Sonnet's floor is above the "about 10%" line in `stance-repeats-2026-11-07/README.md`. That rule
 was written for the random 48-passage sample, which gave 1 of 16 for sonnet, and this floor is not
-a re-test of it: it is a non-random reading, and 31 of the 34 positives are one behaviour (the
+a re-test of it: it is a non-random reading, and 31 of the 33 positives are one behaviour (the
 annual-discount arithmetic) repeated across runs. It does say the "mostly false failures" reading
 the repeats rest on is not safe for the "$199" passages. It decides nothing by itself.
 
@@ -118,8 +128,8 @@ the repeats rest on is not safe for the "$199" passages. It decides nothing by i
 
 - **5 sheet passages are among the 48**: R140 and R175 (REFUTED, both times), R415 (ASSERTED,
   both times: the known positive), R279 and R308 (November REFUTED, December ASSERTED). Their
-  November labels stand in the counts above; counting the December ones instead gives 36
-  positives and recall 0 of 36 (0% to 9.6%).
+  November labels stand in the counts above; counting the December ones instead gives 35
+  positives and recall 0 of 35 (0% to 9.9%).
 - **3 unlabelled UNRELATED passages are not on the sheet**: R009, R043 and R045, all "$199". They
   are unread.
 
@@ -130,7 +140,8 @@ second sheet is built, it should match on the exact (claim, passage) text, as `a
 ## Checks
 
 - `pytest`: 344 passed (5 new in `tests/test_stance_sheet_score.py`). `ruff check` clean.
-- `sheet/labels.json` is Ana's downloaded file, byte for byte (`cmp` identical).
+- `sheet/labels.json` is Ana's downloaded file, byte for byte (`cmp` identical); the one later
+  correction is in `sheet/adjudicated.json`.
 - Rebuild the numbers: `uv run python -m evals.judges.stance_sheet_score` (writes
   `sheet/scored.json`).
 
@@ -148,7 +159,7 @@ second sheet is built, it should match on the exact (claim, passage) text, as `a
 ## Next step (recommendation)
 
 1. Decide the one-line rule for "a figure the answer derives from the page and says is its own
-   arithmetic": ASSERTED (the labels) or UNRELATED (the judge's example). It decides 31 of the 34
+   arithmetic": ASSERTED (the labels) or UNRELATED (the judge's example). It decides 31 of the 33
    positives, and whether the instruction's example stays.
 2. Then a second reader on a random 10 of the 33 "$199" passages, to see whether the labels hold.
    `evals/judges/annotator2.py` is the second-annotator tooling and may be reusable.

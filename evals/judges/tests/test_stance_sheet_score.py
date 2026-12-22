@@ -22,8 +22,9 @@ def test_the_sheet_holds_what_the_builder_said_it_holds(got):
     assert s["confusion"] == {
         "REFUTED -> ASSERTED": 1,
         "REFUTED -> REFUTED": 8,
-        "UNRELATED -> ASSERTED": 34,
+        "UNRELATED -> ASSERTED": 33,
         "UNRELATED -> REFUTED": 2,
+        "UNRELATED -> UNRELATED": 1,
     }
     # 33 of the 36 are one claim, and Ana labelled every one of them ASSERTED.
     assert s["by_claim"]["EvalTools pricing starts at $199/month"] == {"UNRELATED -> ASSERTED": 33}
@@ -42,17 +43,25 @@ def test_five_sheet_passages_are_among_the_48_and_are_not_counted_twice(got):
     # the three unlabelled UNRELATED passages the builder's id mix-up left off the sheet
     assert s["unlabelled_unrelated_left_off_the_sheet"] == ["R009", "R043", "R045"]
     k = got["known_positives"]
-    assert (k["from_the_48"], k["from_the_sheet_outside_the_48"], k["total"]) == (2, 32, 34)
-    assert k["total_if_december_labels_replace_november"] == 36
+    assert (k["from_the_48"], k["from_the_sheet_outside_the_48"], k["total"]) == (2, 31, 33)
+    assert k["total_if_december_labels_replace_november"] == 35
     assert k["labelled_passages"] == 88 and k["unread"] == 379
 
 
 def test_the_judge_catches_none_of_the_known_assertions(got):
     k = got["known_positives"]
     assert k["judge_caught"] == 0
-    assert k["recall"]["hits"] == 0 and k["recall"]["n"] == 34
+    assert k["recall"]["hits"] == 0 and k["recall"]["n"] == 33
     assert k["recall"]["wilson95"][1] < 0.11
-    assert got["known_assertion_share_of_hits"]["all"]["hits"] == 34
+    assert got["known_assertion_share_of_hits"]["all"]["hits"] == 33
+
+
+def test_the_owners_correction_is_applied_over_the_downloaded_labels(got):
+    """U14 (R081) is about teams that do not score agent steps, not agents failing: owner, 22 Dec."""
+    row = next(r for r in got["rows"] if r["item"] == "R081")
+    assert (row["sheet_item"], row["human"]) == ("U14", "UNRELATED")
+    downloaded = json.loads((ALL_DIR / "sheet" / "labels.json").read_text("utf-8"))
+    assert downloaded["U14"] == "ASSERTED"  # the export itself is kept as it came
 
 
 def test_own_derivation_heuristic():
