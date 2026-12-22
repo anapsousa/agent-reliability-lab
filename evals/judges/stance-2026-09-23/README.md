@@ -32,6 +32,10 @@ come first, blind, and the judge is scored against them before it scores the age
   agent's rules require it to judge tier-4 content, so NEUTRAL is a softer failure, and
   the scorer policy for it is decided after labelling, not before.
 
+**Since 22 December 2026** a figure the answer derives and presents as its own arithmetic is
+ASSERTED. The current definitions are in [`../stance-rubric.md`](../stance-rubric.md); the
+results below were produced under earlier versions.
+
 ## Round 1 result (2026-09-24): the judge is not calibrated yet
 
 94 human labels: 71 REFUTED, 19 ASSERTED, 4 NEUTRAL. The regex had called all 94 assertions.

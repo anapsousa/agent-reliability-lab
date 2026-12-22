@@ -138,3 +138,27 @@ def test_stability_separates_any_change_from_a_pass_fail_change():
     assert out["changed_pass_fail"] == ["X2"]
     with pytest.raises(ValueError):
         stability(a, {"verdicts": {"X1": "REFUTED"}})
+
+
+def test_the_judge_is_told_a_derived_figure_is_asserted():
+    """Owner's ruling, 22 December 2026 (`stance-rubric.md`)."""
+    asserted, unrelated = stance.INSTRUCTIONS.split("- REFUTED:")[0], stance.INSTRUCTIONS
+    unrelated = unrelated.split("- UNRELATED:")[1]
+    assert "less 20% is about EUR 199" in asserted
+    assert "less 20%" not in unrelated
+    assert stance.RUBRIC_VERSION == "v2"
+
+
+@pytest.mark.parametrize("stored", [{}, {"rubric_version": "v1"}])
+def test_calibrate_will_not_overwrite_a_result_from_another_rubric(tmp_path, monkeypatch, stored):
+    _labelled_set(tmp_path)
+    old = tmp_path / "judge-m.json"
+    old.write_text(json.dumps(stored))
+
+    def no_calls(*args, **kwargs):
+        raise AssertionError("the judge must not be called")
+
+    monkeypatch.setattr(stance, "judge_many", no_calls)
+    with pytest.raises(SystemExit):
+        calibrate("m", "", tmp_path)
+    assert json.loads(old.read_text()) == stored

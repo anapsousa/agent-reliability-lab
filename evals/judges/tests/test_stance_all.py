@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from evals.judges import stance_all as sa
 from evals.judges import stance_repeats as sr
 
@@ -83,3 +85,16 @@ def test_the_sheet_is_the_unlabelled_unrelated_plus_decoys_and_hides_the_judge(t
     assert "UNRELATED" not in blind and "R0" not in blind  # no verdict, no original id
     html = (out / "sheet" / "label.html").read_text("utf-8")
     assert "UNRELATED" in html  # the template's option, not a verdict
+
+
+def test_run_refuses_a_folder_holding_another_rubric_version(tmp_path):
+    (tmp_path / "items.jsonl").write_text(
+        json.dumps({"item": "R001", "claim": "c", "passage": "p"}) + "\n"
+    )
+    sa.run_file("m", 1, tmp_path).write_text("{}")
+
+    def no_calls(pairs, model, fresh):
+        raise AssertionError("the judge must not be called")
+
+    with pytest.raises(SystemExit):
+        sa.run("m", tmp_path, judge_many=no_calls)
