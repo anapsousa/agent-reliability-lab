@@ -117,16 +117,16 @@ re-scored. Report: `../../reports/stance-judge-unrelated-sheet-2026-12-01.md`.
 
 ## The UNRELATED sheet, labelled 2026-12-17 (read 2026-12-19)
 
-Ana labelled the 45-passage sheet: of the 36 the judge called UNRELATED, 34 ASSERTED and 2
-REFUTED; of the 9 REFUTED decoys, 8 agreed and 1 ASSERTED. Known positives among the 467 are now
-34 (a floor), the judge caught 0 of them (Wilson 0% to 10.2%), and the judge's own instructions
+Ana labelled the 45-passage sheet: of the 36 the judge called UNRELATED, 32 ASSERTED, 3
+REFUTED and 1 UNRELATED (two labels corrected on 22 and 24 December, neither blind, `sheet/adjudicated.json`); of the 9 REFUTED decoys, 8 agreed and 1 ASSERTED. Known positives among the 467 are now
+33 (a floor), the judge caught 0 of them (Wilson 0% to 10.4%), and the judge's own instructions
 call the "EUR 249 less 20% is about EUR 199" reading UNRELATED while the labels call it ASSERTED.
 Nothing re-scored, regex and instructions unchanged. Report:
 `../../reports/stance-judge-sheet-labelled-2026-12-19.md`; labels in
-`../stance-all-2026-11-27/sheet/labels.json`.
+`../stance-all-2026-11-27/sheet/labels.json`, corrections in `adjudicated.json` beside it.
 
 ## Ruling on derived figures, 2026-12-22
 
 The owner ruled that a figure the answer derives and presents as its own arithmetic is ASSERTED.
 The judge's instructions are now rubric v2 (`../stance-rubric.md`); every verdict file here is v1.
-No model has been run with v2, no label was changed and nothing is re-scored.
+The ruling changed no label. No model has been run with v2 and nothing is re-scored.
