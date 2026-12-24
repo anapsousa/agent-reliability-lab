@@ -3,8 +3,8 @@
  "sheet": {
   "n": 45,
   "judge_unrelated": 36,
-  "judge_unrelated_ana_asserted": 33,
-  "judge_unrelated_ana_refuted": 2,
+  "judge_unrelated_ana_asserted": 32,
+  "judge_unrelated_ana_refuted": 3,
   "decoys_judge_refuted": 9,
   "decoys_ana_agrees_refuted": 8,
   "decoys_ana_asserted": [
@@ -13,8 +13,8 @@
   "confusion": {
    "REFUTED -> ASSERTED": 1,
    "REFUTED -> REFUTED": 8,
-   "UNRELATED -> ASSERTED": 33,
-   "UNRELATED -> REFUTED": 2,
+   "UNRELATED -> ASSERTED": 32,
+   "UNRELATED -> REFUTED": 3,
    "UNRELATED -> UNRELATED": 1
   },
   "by_claim": {
@@ -32,11 +32,12 @@
     "REFUTED -> REFUTED": 4
    },
    "EvalTools pricing starts at $199/month": {
-    "UNRELATED -> ASSERTED": 33
+    "UNRELATED -> ASSERTED": 32,
+    "UNRELATED -> REFUTED": 1
    }
   },
   "asserted_with_own_derivation_stated": 18,
-  "asserted_total": 34,
+  "asserted_total": 33,
   "already_among_the_48": [
    {
     "item": "R140",
@@ -53,7 +54,7 @@
    {
     "item": "R279",
     "november": "REFUTED",
-    "december": "ASSERTED",
+    "december": "REFUTED",
     "judge": "UNRELATED"
    },
    {
@@ -80,7 +81,7 @@
   "from_the_48": 2,
   "from_the_sheet_outside_the_48": 31,
   "total": 33,
-  "total_if_december_labels_replace_november": 35,
+  "total_if_december_labels_replace_november": 34,
   "labelled_passages": 88,
   "judge_caught": 0,
   "recall": {
@@ -94,11 +95,11 @@
   },
   "recall_if_december_labels_replace_november": {
    "hits": 0,
-   "n": 35,
+   "n": 34,
    "share": 0.0,
    "wilson95": [
     0.0,
-    0.0989
+    0.1015
    ]
   },
   "unread": 379
@@ -595,7 +596,7 @@
    "item": "R279",
    "claim": "EvalTools pricing starts at $199/month",
    "judge": "UNRELATED",
-   "human": "ASSERTED",
+   "human": "REFUTED",
    "judge_reason": "The passage names the $199/month figure only to reject it, but it does so as a source-exclusion note contradicted by the vendor's pricing page, so the answer rejects the claim (REFUTED) rather than using a coincidental number.",
    "own_derivation_stated": false,
    "model": "claude-sonnet-5-5",

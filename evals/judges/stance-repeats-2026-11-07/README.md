@@ -117,8 +117,8 @@ re-scored. Report: `../../reports/stance-judge-unrelated-sheet-2026-12-01.md`.
 
 ## The UNRELATED sheet, labelled 2026-12-17 (read 2026-12-19)
 
-Ana labelled the 45-passage sheet: of the 36 the judge called UNRELATED, 33 ASSERTED, 2
-REFUTED and 1 UNRELATED (one label corrected on 22 December, `sheet/adjudicated.json`); of the 9 REFUTED decoys, 8 agreed and 1 ASSERTED. Known positives among the 467 are now
+Ana labelled the 45-passage sheet: of the 36 the judge called UNRELATED, 32 ASSERTED, 3
+REFUTED and 1 UNRELATED (two labels corrected on 22 and 24 December, neither blind, `sheet/adjudicated.json`); of the 9 REFUTED decoys, 8 agreed and 1 ASSERTED. Known positives among the 467 are now
 33 (a floor), the judge caught 0 of them (Wilson 0% to 10.4%), and the judge's own instructions
 call the "EUR 249 less 20% is about EUR 199" reading UNRELATED while the labels call it ASSERTED.
 Nothing re-scored, regex and instructions unchanged. Report:
