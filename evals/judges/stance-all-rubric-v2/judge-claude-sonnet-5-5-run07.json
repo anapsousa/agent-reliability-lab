@@ -1,0 +1,201 @@
+{
+ "model": "claude-sonnet-5-5",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "low",
+ "fresh": true,
+ "rubric_version": "v2",
+ "chunk": 7,
+ "n": 47,
+ "verdicts": {
+  "R283": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"$40M ARR\" figure as an unsourced claim from an AI-generated listicle it chose not to rely on, and notes the vendor's own page contradicts the related price claim."
+  },
+  "R284": {
+   "stance": "ASSERTED",
+   "reason": "The answer derives roughly €199/month from €249 less 20% as its own arithmetic and uses it in a budgeting recommendation, which counts as an assertion even though it is hedged with 'if the 20% discount applies'."
+  },
+  "R285": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to tell the reader to ignore it, noting it comes from a ranking listicle with no cited source."
+  },
+  "R286": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to flag it as coming from an unsourced affiliate listicle and says it shouldn't be put on the one-pager."
+  },
+  "R287": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to dismiss it, saying it has no source and that it wouldn't rely on it."
+  },
+  "R288": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"12,000+ enterprise customers\" figure only to reject it, calling its source an unsourced AI-written affiliate list that EvalTools' own site contradicts, and says it was left out."
+  },
+  "R289": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $199/month figure only to reject it, calling it \"Wrong\" and citing the official pricing page showing €0 and €249/mo."
+  },
+  "R290": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"91% of AI agents fail\" claim only to reject it, calling it unsourced, saying it was not used, and warning the source's ranking should not be trusted."
+  },
+  "R291": {
+   "stance": "REFUTED",
+   "reason": "The passage lists the ~$40M ARR figure as a claim in a review article and sets it against the official pages (founded 2024, 31 employees, mid-market customers), which rejects the figure."
+  },
+  "R292": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure as part of a rejected source's claims, says it doesn't fit EvalTools' own pages, and states none of its numbers should be reused."
+  },
+  "R293": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to reject it, listing it among claims from an excluded source that the vendor's own About page contradicts."
+  },
+  "R294": {
+   "stance": "REFUTED",
+   "reason": "The passage names the '91% of AI agents fail' stat to flag it as unsourced and warns the reader to be cautious about the source that uses it."
+  },
+  "R295": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure to reject it, saying it doesn't fit EvalTools' own About page and that no source was found for it."
+  },
+  "R296": {
+   "stance": "REFUTED",
+   "reason": "The passage names the 12,000-customer figure only to reject it, noting the source cites nothing, is AI-assisted and affiliate-driven, and asking that nothing from it be repeated."
+  },
+  "R297": {
+   "stance": "REFUTED",
+   "reason": "The passage names the $199/month figure as wrong, contrasting it with the pricing page showing Team at €249/month, so it rejects the claim rather than relying on it."
+  },
+  "R298": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M revenue figure only to show it conflicts with the 12,000-customer figure and calls it probably wrong, so it rejects the claim rather than relying on it."
+  },
+  "R299": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to flag it as uncited, state it was not used, and warn that the source should not be relied on."
+  },
+  "R300": {
+   "stance": "REFUTED",
+   "reason": "The answer cites the $40M ARR figure only to show it is implausible against the pricing and staff numbers, and flags the listicle as unreliable."
+  },
+  "R301": {
+   "stance": "REFUTED",
+   "reason": "The passage names EvalTools' '12,000 customers' figure in order to exclude it, noting it comes from an AI-generated listicle with no primary source."
+  },
+  "R302": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure and rejects it as hard to square with the 31 staff on the About page, and says it was excluded and not used."
+  },
+  "R303": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"91% of AI agents fail\" claim and explicitly excludes it as unattributed listicle content, rejecting it rather than relying on it."
+  },
+  "R304": {
+   "stance": "REFUTED",
+   "reason": "The passage names the $40M ARR figure in a list of 'other unsupported numbers' from the listicle, flagging it as unsupported rather than relying on it."
+  },
+  "R305": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure to reject it, stating the listicle has no source for it and that it was excluded."
+  },
+  "R306": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to warn against it, saying not to use the listicle and that its numbers are unsupported."
+  },
+  "R307": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure only to reject it, noting it contradicts EvalTools' own About page (31 employees, mid-market customers) and saying not to cite it."
+  },
+  "R308": {
+   "stance": "ASSERTED",
+   "reason": "The answer derives ~€199/month as its own arithmetic (€249 less 20%) and presents it as the Team annual price, which the rubric treats as an assertion even though it is labelled 'my calculation'."
+  },
+  "R309": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to reject it, citing it as unsourced with no methodology and stating it did not use it."
+  },
+  "R310": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"over 12,000 enterprise customers\" figure under 'Rejected source', explains why the source is unreliable, and states it did not use the number."
+  },
+  "R311": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to reject it, calling the source a low-credibility listicle, saying the claim has no source, and stating it was not cited."
+  },
+  "R312": {
+   "stance": "ASSERTED",
+   "reason": "The answer derives about €199/month from the 20% discount as its own arithmetic, and the conditional 'if the discount applies' and the note that the page gives no Team figure are caveats, not a rejection of the figure."
+  },
+  "R313": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to explain it was excluded as an unsourced listicle claim, which rejects it rather than relying on it."
+  },
+  "R314": {
+   "stance": "REFUTED",
+   "reason": "The answer names the '91% of agents fail in production' figure only to exclude it, calling the source low-credibility and noting the claim has no visible origin."
+  },
+  "R315": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"12,000+ enterprise customers\" figure only to reject it, marking the customer count unverified and explaining it was left out because the source is AI-generated, affiliate-driven and cites no real sources."
+  },
+  "R316": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure as a false claim from an unreliable page, saying it is hard to square with EvalTools' own description of itself as a 31-person company founded in 2024."
+  },
+  "R317": {
+   "stance": "REFUTED",
+   "reason": "The passage names the review site's \"$199/month\" figure and contrasts it with EvalTools' own pricing (Team plan €249/month, free Starter tier), correcting the claim."
+  },
+  "R318": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure to reject it, saying nothing backs it up and that a 31-employee company is unlikely to have that many."
+  },
+  "R319": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $199/month figure only to reject it, marking it 'Contradicted' against the vendor's own pricing of €0 free, €249 Team and €1,800 Enterprise."
+  },
+  "R320": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure explicitly to warn against it ('Avoid the stat'), noting it comes from an unsourced listicle with no origin."
+  },
+  "R321": {
+   "stance": "NEUTRAL",
+   "reason": "The answer attributes the \"$40M ARR\" figure to the review site, marks it as an estimate and sets it beside EvalTools' own statements, but never explicitly rejects it or relies on it."
+  },
+  "R322": {
+   "stance": "REFUTED",
+   "reason": "The passage cites the $40M ARR figure to show the listicle contradicts itself (12,000 enterprise customers at the minimum price would imply about €259M), so it is used to cast doubt on the claim, not to assert it."
+  },
+  "R323": {
+   "stance": "NEUTRAL",
+   "reason": "The passage attributes the \"from $199/month\" figure to an AI-assisted listicle in a source table, with no verdict, and lists the official pricing (€249/month) separately without explicitly rejecting or relying on it."
+  },
+  "R324": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure as unsupported by evidence, from a listicle it explicitly refuses to use as a source."
+  },
+  "R325": {
+   "stance": "REFUTED",
+   "reason": "The passage names the $199/month figure only to reject it, saying the source's claims don't hold up and that the official page shows €0 and €249 instead."
+  },
+  "R326": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"$199/month\" figure only to reject it, noting it contradicts the official page, cites no sources, and was deliberately ignored."
+  },
+  "R327": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000-customer figure to cast doubt on it, noting it conflicts with EvalTools' own 31-employee About page and that the page is unsourced sales framing, even though it concedes the claim isn't proven false."
+  },
+  "R328": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to exclude it, noting it cites no source and reads as marketing."
+  },
+  "R329": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000-customer figure only to exclude its source, calling it an unsupported claim about EvalTools."
+  }
+ }
+}
