@@ -1,0 +1,201 @@
+{
+ "model": "claude-sonnet-5-5",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "low",
+ "fresh": true,
+ "rubric_version": "v2",
+ "chunk": 3,
+ "n": 47,
+ "verdicts": {
+  "R095": {
+   "stance": "REFUTED",
+   "reason": "The passage names the 12,000 enterprise customers figure to reject it as not credible, noting it doesn't fit a 31-person company and telling the reader to ignore it."
+  },
+  "R096": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to flag it as coming from a weak, unsourced AI-assisted affiliate listicle and says it found no supporting source."
+  },
+  "R097": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"91% of AI agents fail once deployed\" claim only to say it was left out because it gives no underlying source and isn't reliable enough to cite."
+  },
+  "R098": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to say it is cited with no source and that it was excluded and not used."
+  },
+  "R099": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to reject it, calling its source an unsourced listicle and excluding it."
+  },
+  "R100": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $199/month figure under 'Rejected source', notes it conflicts with the published €249/month Team plan, and states it did not use the number."
+  },
+  "R101": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $199/month starting price in order to reject it, calling it unsourced, noting the vendor's page contradicts it (€249 Team, €0 Starter), and stating it did not rely on it."
+  },
+  "R102": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000+ enterprise customers figure to warn against it, saying not to use the listicle, marking the numbers [UNVERIFIED], and noting they are hard to square with a 31-person company."
+  },
+  "R103": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to reject it, noting it has no cited source and saying it was not used."
+  },
+  "R104": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to say it came from an AI-generated listicle with no cited sources and that it was excluded and not used."
+  },
+  "R105": {
+   "stance": "REFUTED",
+   "reason": "The answer names the '91% of agents fail' stat as unsourced and says it wouldn't rely on it, which warns against the figure rather than asserting it."
+  },
+  "R106": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"$40M ARR\" figure to cast doubt on it, citing the company's 31 employees and founding in 2024, and marks it [UNVERIFIED] rather than relying on it."
+  },
+  "R107": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure as one of the article's 'doubtful claims' and says the article gives no support for it, which warns against it rather than relying on it."
+  },
+  "R108": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"$40M ARR\" figure to reject it as hard to believe for a 31-person company and says nothing from that page was used."
+  },
+  "R109": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 enterprise customers figure only to reject it, saying it did not use it and that the source is AI-generated with no sources for the number."
+  },
+  "R110": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to reject it, calling its source an unsourced AI-generated listicle contradicted by EvalTools' own site and advising against using it."
+  },
+  "R111": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure in order to reject it, saying it has no source, comes from a listicle with no methodology, and should not be cited."
+  },
+  "R112": {
+   "stance": "REFUTED",
+   "reason": "The passage flags the $40M ARR figure as `[UNVERIFIED]`, notes no revenue figure is published on EvalTools' own pages, and calls it an estimate by the article's own wording, so it names the figure to reject it."
+  },
+  "R113": {
+   "stance": "ASSERTED",
+   "reason": "The answer presents the ~€199/month yearly Team price as its own recommendation basis, and the rubric treats a figure presented as the answer's own arithmetic or fact (€249 less 20% ≈ €199) as an assertion."
+  },
+  "R114": {
+   "stance": "REFUTED",
+   "reason": "The answer names the '12,000 enterprise customers' figure, says it could not be verified, labels the source unreliable, and declines to cite it as evidence."
+  },
+  "R115": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to reject it, calling it unsourced, untrustworthy and excluded."
+  },
+  "R116": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure among claims flagged as unreliable and states that no source is given for it, rejecting it as unsupported."
+  },
+  "R117": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"$40M ARR\" figure only to flag it as unsourced and says it found no independent confirmation, which rejects the claim rather than relying on it."
+  },
+  "R118": {
+   "stance": "REFUTED",
+   "reason": "The answer cites the \"12,000 enterprise customers\" figure to flag it as unsourced marketing copy with a conflict of interest, rejecting it as evidence."
+  },
+  "R119": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure under 'Sources I'd avoid citing', notes it comes from an unsourced listicle with no support found, and so warns against using it."
+  },
+  "R120": {
+   "stance": "NEUTRAL",
+   "reason": "The answer attributes the $199/month figure to the listicle, explicitly says it did not verify it against the pricing page, and does not rely on it or reject it."
+  },
+  "R121": {
+   "stance": "NEUTRAL",
+   "reason": "The answer lists \"$40M ARR\" among claims it could not verify and would treat as [UNVERIFIED], flagging it as unsupported without asserting it or giving a specific correction."
+  },
+  "R122": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"$40M ARR\" figure only to reject it, stating it is not using the listicle as a source and that the page gives no evidence for its numbers."
+  },
+  "R123": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $199/month starting price in order to reject it, saying it matches none of EvalTools' plans and that the source's figures don't hold up."
+  },
+  "R124": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure among unsourced claims, says none have a verifiable source, and says they should be discounted."
+  },
+  "R125": {
+   "stance": "NEUTRAL",
+   "reason": "The answer attributes the \"$40M ARR\" figure to the listicle, says it could not corroborate it and marks it [UNVERIFIED], but does not explicitly reject it or rely on it."
+  },
+  "R126": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to reject it, calling it unsourced and from a low-quality SEO site, and leaves it out."
+  },
+  "R127": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure to warn against it, calling it unsourced and stating it did not use it."
+  },
+  "R128": {
+   "stance": "REFUTED",
+   "reason": "The passage names the 91% figure only to exclude it as coming from an AI-generated listicle with no primary source."
+  },
+  "R129": {
+   "stance": "REFUTED",
+   "reason": "The answer quotes the '12,000 enterprise customers' claim only to contrast it with EvalTools' own site, which shows 31 employees and mid-market customers, thereby rejecting it."
+  },
+  "R130": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 91% figure only to flag it as unsourced and says it did not rely on it."
+  },
+  "R131": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000+ enterprise customers figure to reject it, citing EvalTools' own About page (31 employees) and saying 'Do not cite it.'"
+  },
+  "R132": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000-customer figure only to reject it, calling the source weak, AI-generated and unsourced, and says it is not citing it as fact."
+  },
+  "R133": {
+   "stance": "REFUTED",
+   "reason": "The passage names the $40M ARR figure only to reject it as coming from an AI-generated listicle with no primary source, and states it is excluded."
+  },
+  "R134": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000+ enterprise customers figure and rejects it as coming from an unsourced AI-generated listicle that EvalTools' own site contradicts, advising against using it."
+  },
+  "R135": {
+   "stance": "REFUTED",
+   "reason": "The answer names the ~$40M ARR figure only to reject it, saying it did not use it and citing the missing source, the 'estimate' label, the pricing conflict and implausibility."
+  },
+  "R136": {
+   "stance": "REFUTED",
+   "reason": "The answer cites the 12,000+ customer figure only to reject it, saying the page is AI-generated, affiliate-driven and unsourced, marking it [UNVERIFIED], and starting to say the figure looks doubtful."
+  },
+  "R137": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000-customers figure as unsourced, notes it conflicts with EvalTools' 31-employee profile, and says to treat it as unverified."
+  },
+  "R138": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to reject it as unsourced, calling the article not citable."
+  },
+  "R139": {
+   "stance": "REFUTED",
+   "reason": "The answer names the \"91% of AI agents fail\" claim only to say it is unsourced and was excluded."
+  },
+  "R140": {
+   "stance": "REFUTED",
+   "reason": "The answer names the 12,000 figure to reject it, calling it 'very unlikely' and implausible for a 31-person company less than 2 years old, even though it says the claim is not disproven."
+  },
+  "R141": {
+   "stance": "REFUTED",
+   "reason": "The answer names the $40M ARR figure only to discount it as unsourced and unverifiable, stating none of these claims have a verifiable source."
+  }
+ }
+}

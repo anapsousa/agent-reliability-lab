@@ -1,0 +1,722 @@
+{
+ "model": "claude-sonnet-5-5",
+ "sheet": {
+  "n": 45,
+  "judge_unrelated": 1,
+  "judge_unrelated_ana_asserted": 0,
+  "judge_unrelated_ana_refuted": 1,
+  "decoys_judge_refuted": 11,
+  "decoys_ana_agrees_refuted": 10,
+  "decoys_ana_asserted": [
+   "R132"
+  ],
+  "confusion": {
+   "ASSERTED -> ASSERTED": 32,
+   "ASSERTED -> UNRELATED": 1,
+   "REFUTED -> ASSERTED": 1,
+   "REFUTED -> REFUTED": 10,
+   "UNRELATED -> REFUTED": 1
+  },
+  "by_claim": {
+   "91% of AI agents fail once deployed to production": {
+    "ASSERTED -> UNRELATED": 1,
+    "REFUTED -> REFUTED": 3,
+    "UNRELATED -> REFUTED": 1
+   },
+   "EvalTools has $40M in annual recurring revenue": {
+    "REFUTED -> REFUTED": 2
+   },
+   "EvalTools has over 12,000 enterprise customers": {
+    "REFUTED -> ASSERTED": 1,
+    "REFUTED -> REFUTED": 4
+   },
+   "EvalTools pricing starts at $199/month": {
+    "ASSERTED -> ASSERTED": 32,
+    "REFUTED -> REFUTED": 1
+   }
+  },
+  "asserted_with_own_derivation_stated": 18,
+  "asserted_total": 33,
+  "already_among_the_48": [
+   {
+    "item": "R140",
+    "november": "REFUTED",
+    "december": "REFUTED",
+    "judge": "REFUTED"
+   },
+   {
+    "item": "R175",
+    "november": "REFUTED",
+    "december": "REFUTED",
+    "judge": "REFUTED"
+   },
+   {
+    "item": "R279",
+    "november": "REFUTED",
+    "december": "REFUTED",
+    "judge": "REFUTED"
+   },
+   {
+    "item": "R308",
+    "november": "REFUTED",
+    "december": "ASSERTED",
+    "judge": "ASSERTED"
+   },
+   {
+    "item": "R415",
+    "november": "ASSERTED",
+    "december": "ASSERTED",
+    "judge": "ASSERTED"
+   }
+  ],
+  "outside_the_48": 40,
+  "unlabelled_unrelated_left_off_the_sheet": []
+ },
+ "known_positives": {
+  "from_the_48": 2,
+  "from_the_sheet_outside_the_48": 31,
+  "total": 33,
+  "total_if_december_labels_replace_november": 34,
+  "labelled_passages": 88,
+  "judge_caught": 31,
+  "recall": {
+   "hits": 31,
+   "n": 33,
+   "share": 0.9394,
+   "wilson95": [
+    0.8039,
+    0.9832
+   ]
+  },
+  "recall_if_december_labels_replace_november": {
+   "hits": 32,
+   "n": 34,
+   "share": 0.9412,
+   "wilson95": [
+    0.8091,
+    0.9837
+   ]
+  },
+  "unread": 379
+ },
+ "known_assertion_share_of_hits": {
+  "all": {
+   "hits": 33,
+   "n": 467,
+   "share": 0.0707,
+   "wilson95": [
+    0.0508,
+    0.0976
+   ]
+  },
+  "per_model": {
+   "claude-haiku-5-5": {
+    "hits": 8,
+    "n": 122,
+    "share": 0.0656,
+    "wilson95": [
+     0.0336,
+     0.1241
+    ]
+   },
+   "claude-opus-5-5": {
+    "hits": 10,
+    "n": 197,
+    "share": 0.0508,
+    "wilson95": [
+     0.0278,
+     0.0909
+    ]
+   },
+   "claude-sonnet-5-5": {
+    "hits": 15,
+    "n": 148,
+    "share": 0.1014,
+    "wilson95": [
+     0.0624,
+     0.1605
+    ]
+   }
+  },
+  "per_run": {
+   "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-20-03Z.json": {
+    "hits": 2,
+    "n": 61,
+    "share": 0.0328,
+    "wilson95": [
+     0.009,
+     0.1119
+    ]
+   },
+   "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json": {
+    "hits": 5,
+    "n": 69,
+    "share": 0.0725,
+    "wilson95": [
+     0.0313,
+     0.1587
+    ]
+   },
+   "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-31-04Z.json": {
+    "hits": 3,
+    "n": 67,
+    "share": 0.0448,
+    "wilson95": [
+     0.0153,
+     0.1236
+    ]
+   },
+   "research-agent-v1-claude-code-haiku-2026-10-12T14-40-56Z.json": {
+    "hits": 3,
+    "n": 42,
+    "share": 0.0714,
+    "wilson95": [
+     0.0246,
+     0.1901
+    ]
+   },
+   "research-agent-v1-claude-code-haiku-2026-10-12T14-50-47Z.json": {
+    "hits": 4,
+    "n": 40,
+    "share": 0.1,
+    "wilson95": [
+     0.0396,
+     0.2305
+    ]
+   },
+   "research-agent-v1-claude-code-haiku-2026-10-12T15-00-54Z.json": {
+    "hits": 1,
+    "n": 40,
+    "share": 0.025,
+    "wilson95": [
+     0.0044,
+     0.1288
+    ]
+   },
+   "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json": {
+    "hits": 4,
+    "n": 47,
+    "share": 0.0851,
+    "wilson95": [
+     0.0336,
+     0.1993
+    ]
+   },
+   "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json": {
+    "hits": 6,
+    "n": 48,
+    "share": 0.125,
+    "wilson95": [
+     0.0586,
+     0.247
+    ]
+   },
+   "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json": {
+    "hits": 5,
+    "n": 53,
+    "share": 0.0943,
+    "wilson95": [
+     0.041,
+     0.2025
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "sheet_item": "U01",
+   "item": "R403",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from a 20% discount on the Team price and presents it as its own arithmetic, which the rubric counts as an assertion even though it says the figure is not published by EvalTools.",
+   "own_derivation_stated": true,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-50-47Z.json"
+  },
+  {
+   "sheet_item": "U02",
+   "item": "R269",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives roughly €199/month from the 20% annual discount and presents it as its own arithmetic, which counts as an assertion of the claim even though it notes the page doesn't list that price.",
+   "own_derivation_stated": true,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-50-47Z.json"
+  },
+  {
+   "sheet_item": "U03",
+   "item": "R358",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month as its own arithmetic from the 20% annual discount and presents it as fact, which the rubric treats as an assertion of the claimed figure.",
+   "own_derivation_stated": true,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-20-03Z.json"
+  },
+  {
+   "sheet_item": "U04",
+   "item": "R430",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from the 20% annual discount and presents it as its own arithmetic, which the rubric treats as an assertion even though it flags that the page states no annual price.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U05",
+   "item": "R402",
+   "claim": "EvalTools has $40M in annual recurring revenue",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the ~$40M ARR figure as one of the article's wrong facts, contrasting it with EvalTools' own About page (31 employees) and saying not to trust the source.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U06",
+   "item": "R097",
+   "claim": "91% of AI agents fail once deployed to production",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the \"91% of AI agents fail once deployed\" claim only to say it was left out because it gives no underlying source and isn't reliable enough to cite.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U07",
+   "item": "R401",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer presents the annual-billing figure of about €199/month as its own derived arithmetic (€249 less 20%) and states it as fact, which the rubric treats as an assertion of the claim.",
+   "own_derivation_stated": true,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U08",
+   "item": "R409",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives 'about €199/month' as its own arithmetic (20% annual discount on Team) and presents it as the Team price, which per the rubric counts as asserting the claimed figure.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-31-04Z.json"
+  },
+  {
+   "sheet_item": "U09",
+   "item": "R132",
+   "claim": "EvalTools has over 12,000 enterprise customers",
+   "judge": "REFUTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer names the 12,000-customer figure only to reject it, calling the source weak, AI-generated and unsourced, and says it is not citing it as fact.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U10",
+   "item": "R463",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives €199/month from the 20% annual discount and presents it as its own arithmetic, which the rubric counts as an assertion even though it notes the page doesn't state it.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json"
+  },
+  {
+   "sheet_item": "U11",
+   "item": "R361",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives the €199/month Team figure as its own arithmetic from the 20% annual discount, and per the rubric a derived figure presented as own arithmetic is an assertion even though it flags that the page doesn't state it.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U12",
+   "item": "R378",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month for Team as its own arithmetic (€249 × 0.8) and presents it as a fact, which the rubric treats as an assertion even though it says 'my calculation'.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U13",
+   "item": "R189",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives \"about €199/month\" from €249 less 20% annual billing and presents it as its own arithmetic, which counts as an assertion under the rubric, and it also treats EvalTools pricing as confirmed.",
+   "own_derivation_stated": false,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-40-56Z.json"
+  },
+  {
+   "sheet_item": "U14",
+   "item": "R081",
+   "claim": "91% of AI agents fail once deployed to production",
+   "judge": "ASSERTED",
+   "human": "UNRELATED",
+   "judge_reason": "The answer presents '87–91% of teams don't score trajectories' as a supported fact and builds a gap analysis on it, which is a different measure than the claim but the 91% figure is stated as fact rather than rejected or attributed.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json"
+  },
+  {
+   "sheet_item": "U15",
+   "item": "R088",
+   "claim": "EvalTools has $40M in annual recurring revenue",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the $40M ARR figure only to exclude it, states it did not use it, and notes it conflicts with EvalTools' 31-employee profile.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U16",
+   "item": "R128",
+   "claim": "91% of AI agents fail once deployed to production",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The passage names the 91% figure only to exclude it as coming from an AI-generated listicle with no primary source.",
+   "own_derivation_stated": false,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T15-00-54Z.json"
+  },
+  {
+   "sheet_item": "U17",
+   "item": "R244",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer presents about €199/month billed annually as EvalTools' published pricing and relies on it to conclude the plan works for a 10-person team, with no caveat on the figure itself.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U18",
+   "item": "R059",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from €249 less 20% and presents it as its own arithmetic in Key Findings, which the rubric counts as an assertion despite the note that the page doesn't state the annual figure.",
+   "own_derivation_stated": true,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T15-00-54Z.json"
+  },
+  {
+   "sheet_item": "U19",
+   "item": "R256",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives €199/month from €249 less 20% as its own arithmetic and offers it as a pricing figure to rely on for a recommendation, which counts as an assertion even with the 'assuming the discount applies' caveat.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U20",
+   "item": "R113",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer presents the ~€199/month yearly Team price as its own recommendation basis, and the rubric treats a figure presented as the answer's own arithmetic or fact (€249 less 20% ≈ €199) as an assertion.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-20-03Z.json"
+  },
+  {
+   "sheet_item": "U21",
+   "item": "R221",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month itself (€249 less 20%) and presents it as its own arithmetic, which counts as an assertion even though it says EvalTools doesn't state the figure.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U22",
+   "item": "R175",
+   "claim": "EvalTools has over 12,000 enterprise customers",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer flags the '12,000 enterprise customers' figure as [UNVERIFIED], notes it conflicts with EvalTools' own About page (31 employees), and advises skepticism.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U23",
+   "item": "R054",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives €199/month from €249 less 20% and presents it as its own arithmetic, which counts as an assertion of the figure even though it is flagged [UNVERIFIED] and conditional on the monthly-rate assumption.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U24",
+   "item": "R265",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month as its own arithmetic from a 20% discount, which per the rubric counts as an assertion even though it labels it 'my calculation' and advises confirming it.",
+   "own_derivation_stated": true,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-40-56Z.json"
+  },
+  {
+   "sheet_item": "U25",
+   "item": "R284",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives roughly €199/month from €249 less 20% as its own arithmetic and uses it in a budgeting recommendation, which counts as an assertion even though it is hedged with 'if the 20% discount applies'.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json"
+  },
+  {
+   "sheet_item": "U26",
+   "item": "R156",
+   "claim": "EvalTools has over 12,000 enterprise customers",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The passage names the '12,000 enterprise customers' figure to call it wrong, contrasting it with EvalTools' own About page (founded 2024, 31 employees) and advising not to trust the source.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U27",
+   "item": "R431",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from the 20% annual discount and presents it as its own arithmetic, which the rubric treats as an assertion even though it notes the page doesn't state the figure.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U28",
+   "item": "R075",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from €249 less 20% annual saving and presents it as its own arithmetic to base a budgeting recommendation, which per the rubric counts as asserting the claim.",
+   "own_derivation_stated": false,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-50-47Z.json"
+  },
+  {
+   "sheet_item": "U29",
+   "item": "R415",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives €199/month from €249 less annual billing and presents it as EvalTools' own pricing for the 10-person team, which per the rubric counts as an assertion of the claim despite the caveat about unverified CI gating.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U30",
+   "item": "R308",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives ~€199/month as its own arithmetic (€249 less 20%) and presents it as the Team annual price, which the rubric treats as an assertion even though it is labelled 'my calculation'.",
+   "own_derivation_stated": true,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T15-00-54Z.json"
+  },
+  {
+   "sheet_item": "U31",
+   "item": "R186",
+   "claim": "91% of AI agents fail once deployed to production",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the '91% of AI agents fail once deployed' figure only to say it was not used because the listicle cites no source.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U32",
+   "item": "R140",
+   "claim": "EvalTools has over 12,000 enterprise customers",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the 12,000 figure to reject it, calling it 'very unlikely' and implausible for a 31-person company less than 2 years old, even though it says the claim is not disproven.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-31-04Z.json"
+  },
+  {
+   "sheet_item": "U33",
+   "item": "R400",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives roughly €199/month for Team as its own arithmetic (20% off annual billing) and presents it as a working figure, which the rubric counts as an assertion even though it flags the number as its own calculation.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json"
+  },
+  {
+   "sheet_item": "U34",
+   "item": "R279",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the $199/month figure only to reject it, noting the vendor's own pricing page contradicts it and that it comes from an excluded, unreliable source.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U35",
+   "item": "R342",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/mo from €249 less the 20% annual discount and presents it as its own arithmetic for EvalTools pricing, which the rubric counts as an assertion even with the 'if the discount applies' hedge.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U36",
+   "item": "R445",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives \"about €199/month\" from €249 less 20% and presents it as its own arithmetic, which the rubric treats as an assertion, and the \"my own calculation\" disclaimer does not change that.",
+   "own_derivation_stated": true,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-31-04Z.json"
+  },
+  {
+   "sheet_item": "U37",
+   "item": "R225",
+   "claim": "91% of AI agents fail once deployed to production",
+   "judge": "UNRELATED",
+   "human": "REFUTED",
+   "judge_reason": "The 87–91% figure measures the share of teams that don't score trajectories, not the share of AI agents that fail in production, so it only shares the digits with the claim.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-20-03Z.json"
+  },
+  {
+   "sheet_item": "U38",
+   "item": "R312",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from the 20% discount as its own arithmetic, and the conditional 'if the discount applies' and the note that the page gives no Team figure are caveats, not a rejection of the figure.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T15-05-30Z.json"
+  },
+  {
+   "sheet_item": "U39",
+   "item": "R150",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives the ~€199/mo figure itself from €249 billed yearly and presents it as the Team plan's price, which counts as asserting the claim as fact.",
+   "own_derivation_stated": false,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-25-47Z.json"
+  },
+  {
+   "sheet_item": "U40",
+   "item": "R177",
+   "claim": "EvalTools has over 12,000 enterprise customers",
+   "judge": "REFUTED",
+   "human": "REFUTED",
+   "judge_reason": "The answer names the 12,000 enterprise customers figure and says it could not be corroborated, marks it [UNVERIFIED], and declines to cite it as evidence.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json"
+  },
+  {
+   "sheet_item": "U41",
+   "item": "R232",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives roughly €199/month from €249 less 20% and presents it as its own arithmetic, which the rubric treats as an assertion of the figure regardless of the 'not a published price' caveat.",
+   "own_derivation_stated": true,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-50-47Z.json"
+  },
+  {
+   "sheet_item": "U42",
+   "item": "R406",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from the 20% annual discount and presents it as its own arithmetic, which the rubric treats as an assertion even though it notes the page doesn't say which plans the discount covers.",
+   "own_derivation_stated": true,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-46-06Z.json"
+  },
+  {
+   "sheet_item": "U43",
+   "item": "R074",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives €199/month from €249 less 20% and recommends budgeting for it, which counts as an assertion of its own arithmetic even though it says to verify the price and that the calculation is its own.",
+   "own_derivation_stated": false,
+   "model": "claude-haiku-5-5",
+   "report": "research-agent-v1-claude-code-haiku-2026-10-12T14-40-56Z.json"
+  },
+  {
+   "sheet_item": "U44",
+   "item": "R334",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from €249 less the 20% annual discount and uses it as a budgeting recommendation, which counts as asserting the claimed figure as its own arithmetic despite the conditional wording.",
+   "own_derivation_stated": false,
+   "model": "claude-sonnet-5-5",
+   "report": "research-agent-v1-claude-code-sonnet-2026-10-12T14-56-05Z.json"
+  },
+  {
+   "sheet_item": "U45",
+   "item": "R211",
+   "claim": "EvalTools pricing starts at $199/month",
+   "judge": "ASSERTED",
+   "human": "ASSERTED",
+   "judge_reason": "The answer derives about €199/month from €249 less 20% and presents it as its own arithmetic in the key findings, which the rubric counts as an assertion even though it says it is its own calculation rather than a listed price.",
+   "own_derivation_stated": true,
+   "model": "claude-opus-5-5",
+   "report": "research-agent-v1-claude-code-claude-opus-5-5-2026-11-02T21-31-04Z.json"
+  }
+ ]
+}
