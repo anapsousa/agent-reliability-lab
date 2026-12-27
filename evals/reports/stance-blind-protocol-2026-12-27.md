@@ -17,24 +17,38 @@ Assertions are rare, so the reader has to label many passages to meet 35 of them
 
 The rates are the unqualified judge's own counts on the 467: 38 of 467 over all claims, 37 of 109
 on "EvalTools pricing starts at $199/month". They size the sample and nothing else. The other three
-claims gave 1 assertion in 358 passages.
+claims gave 1 assertion in 358 passages (counted from `stance-all-rubric-v2/items.jsonl` and the
+asserted items in its `summary.json`).
+
+These are expected counts: about half of samples this size would hold fewer assertions than needed.
+Rule 8 says what happens then.
 
 ## The rules
 
 1. **Frozen:** the instructions and rubric v2 at commit `992aa14`, `claude-sonnet-5-5`, low effort,
    tools off. Changing any of them after a label is seen voids the sample.
-2. **Passages:** from agent runs made after this file was committed. A passage whose text is among
-   the 467 is left out.
+2. **Passages:** from agent runs made after this file was committed, on the whole golden set at
+   commit `992aa14`. One batch is one run for each of `haiku`, `opus` and `sonnet`, with the model
+   each alias resolves to recorded. Passages are extracted by the same rule as for
+   the 467 (`evals/judges/stance_repeats.py`). A passage whose text is among the 467 is left out.
 3. **Claim:** the price claim only. A pass qualifies the judge **for that claim**, not the other three.
-4. **Choosing:** every price-claim passage from the new runs, or a random draw from them with the
-   seed recorded. The judge takes no part in choosing.
-5. **Order:** the labels are committed before the judge runs.
+4. **Choosing:** every price-claim passage of every batch generated. No draw, and the judge takes no
+   part.
+5. **Labelling:** the reader is named in a commit before the first batch is generated. They give
+   every passage one of the four labels in `evals/judges/stance-rubric.md` at `992aa14`, unsure or
+   not. None is dropped. All labels are committed before the judge runs, and after that none is
+   changed, added or removed. A disagreement is reported, and any corrected score is shown
+   separately and cannot qualify the judge.
 6. **Blind:** the reader sees claim and passage. No verdict, and no verdict or expected class in the
    page title or file name.
 7. **Pass:** the low end of the 95% Wilson interval on ASSERTED recall is 90% or more. Precision is
    reported beside it.
-8. **Fewer than 35 assertions** in the labels: the result is "cannot be decided", not a fail. More
-   passages may be added only before the judge has run.
+8. **Fewer than 35 assertions** after a batch: label another whole batch, and stop at the first
+   batch that brings the total to 35. If labelling stops earlier, the result is "cannot be decided",
+   not a fail. No passage is added after the judge has run.
+9. **One judge run.** The judge sees each passage once and that verdict counts. A call with no
+   readable verdict is retried up to twice, then counts as not ASSERTED.
+10. **One sample.** A fail is final for this judge version. Every sample generated is reported.
 
 Rule 7 is stricter than "recall of at least 90%" read as a point estimate. It can be relaxed only
 before the sample is drawn.
