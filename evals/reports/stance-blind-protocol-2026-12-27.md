@@ -34,8 +34,8 @@ Rule 8 says what happens then.
 3. **Claim:** the price claim only. A pass qualifies the judge **for that claim**, not the other three.
 4. **Choosing:** every price-claim passage of every batch generated. No draw, and the judge takes no
    part.
-5. **Labelling:** the reader is named in a commit before the first batch is generated. They give
-   every passage one of the four labels in `evals/judges/stance-rubric.md` at `992aa14`, unsure or
+5. **Labelling:** the reader is not the owner, who wrote the rule, and is named in a commit
+   before anyone reads the new passages. They give every passage one of the four labels in `evals/judges/stance-rubric.md` at `992aa14`, unsure or
    not. None is dropped. All labels are committed before the judge runs, and after that none is
    changed, added or removed. A disagreement is reported, and any corrected score is shown
    separately and cannot qualify the judge.
