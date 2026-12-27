@@ -29,7 +29,7 @@ reject it is still REFUTED, whether or not it also does a sum.
 |---|---|---|
 | v0 | three labels, no UNRELATED; used before this repository's first commit | `stance-2026-09-23/judge-haiku.json` |
 | v1 | four labels; UNRELATED's example was "EUR 249 less 20% is about EUR 199", the opposite of the ruling | the four `stance-2026-09-23/judge-sonnet*.json`, `stance-repeats-2026-11-07/judge-*.json`, `stance-all-2026-11-27/judge-*.json`, and everything computed from them (`stability-*.json`, `summary.json`, `sheet/scored.json`, the reports up to 19 December) |
-| v2 | the ruling above (22 December 2026) | none yet |
+| v2 | the ruling above (22 December 2026) | `stance-all-rubric-v2/` (25 December) |
 
 Results from v2 on carry `rubric_version`. The v1 files are kept unchanged, and `calibrate` and
 `stance_all run` refuse to overwrite a result made under another version.
@@ -41,7 +41,8 @@ left as the labeller saw them.
 
 ## What v2 does not do
 
-- **The judge has not been run with v2.** Nothing here says it is better.
+- **The judge is not qualified.** It was run on all 467 on 25 December
+  (`evals/reports/stance-judge-rubric-v2-2026-12-25.md`), on passages the rule was written from.
 - **No label was changed.** Two of the adjudicated November labels in `stance-repeats-2026-11-07/`
   are REFUTED on a derived figure (R029, R042). Under this rule they read as ASSERTED; they stay
   as the owner recorded them until the owner changes them.

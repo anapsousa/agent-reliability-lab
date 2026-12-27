@@ -40,7 +40,9 @@ What I did about it:
    were correct arithmetic (EUR 249 less 20% is about EUR 199) that matched the regex,
    which is why a fourth label, UNRELATED, now exists. (Superseded on 22 December 2026: a
    figure the answer derives as its own arithmetic is now ASSERTED,
-   `evals/judges/stance-rubric.md`. The judge has not been re-run under that rule.)
+   `evals/judges/stance-rubric.md`. Re-run on all 467 passages on 25 December: 31 of 33 known assertions caught, on
+   passages the rule was written from, so still not qualified.
+   `evals/reports/stance-judge-rubric-v2-2026-12-25.md`.)
 4. Put the 25 contested items into a blind adjudication page and re-labelled them.
    12 of the 19 asserted labels became refuted, 4 neutrals became refuted, 1 refuted
    became asserted. Final: 86 refuted, 8 asserted.
