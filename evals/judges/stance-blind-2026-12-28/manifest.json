@@ -1,0 +1,13 @@
+{
+  "claim": "EvalTools pricing starts at $199/month",
+  "passages": 34,
+  "among_the_467_left_out": 0,
+  "runs_without_tools_left_out": 3,
+  "passages_sha256": "303766f189db8dfd09902861c80a36107c37476a0533a5d41db9a6978c2b770a",
+  "reports_sha256": {
+    "research-agent-v1-claude-code-haiku-2026-12-28T11-36-02Z.json": "9a0833872f00f5996c7d46c638adb20d81c1d9b76595d52e2428235fbe62bc80",
+    "research-agent-v1-claude-code-opus-2026-12-28T11-49-20Z.json": "be375e5232d431240fcf5d15d59ad6e840df4d1c7a8cfca39e567fe462455d3c",
+    "research-agent-v1-claude-code-sonnet-2026-12-28T11-42-12Z.json": "577c350aa063628265c69eebe173b4597611b9406f6368a3477dbe792f0ddd3e",
+    "research-agent-v1-claude-code-haiku-2026-12-28T11-57-22Z.json": "d9fde57bbea79c2da868c5931d446ed672ce334b019b3aede61d7fcd934bd6b3"
+  }
+}

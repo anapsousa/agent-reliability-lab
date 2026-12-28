@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import tempfile
@@ -56,6 +57,11 @@ RUNS = REPO / "evals" / "runs" / "claude-code"  # gitignored: full transcripts
 # The Inspect port caps a run at 25 messages. Claude Code counts agentic turns, one
 # assistant message plus its tool results, so 12 turns is the nearest equivalent.
 DEFAULT_MAX_TURNS = 12
+
+# Claude Code gives an MCP server 30 s to start, then answers without it. On a busy disk
+# the fixture server missed that, and the agent ran with no web at all (28 Dec 2026).
+MCP_TIMEOUT_MS = "120000"
+STARTUP_ATTEMPTS = 3
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 
@@ -347,34 +353,42 @@ def run_task(
     run_dir: Path,
     timeout: int,
 ) -> dict:
-    with tempfile.TemporaryDirectory(prefix="ral-") as tmp:
-        cfg = Path(tmp) / "mcp.json"
-        cfg.write_text(json.dumps(mcp_config()), encoding="utf-8")
-        started = time.monotonic()
-        try:
-            proc = subprocess.run(
-                agent_argv(system_prompt, cfg, model, max_turns, effort),
-                input=spec["input"].strip(),
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-                cwd=tmp,
-                check=False,
-            )
-            stdout, rc = proc.stdout, proc.returncode
-            stderr = proc.stderr
-        except subprocess.TimeoutExpired as exc:
-            stdout = exc.stdout.decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-            rc, stderr = -1, f"timeout after {timeout}s"
-        wall = round(time.monotonic() - started, 2)
-
-    (run_dir / f"{spec['id']}.jsonl").write_text(stdout, encoding="utf-8")
-    trace = parse_stream(stdout.splitlines())
-    offered = sorted(trace.tools_offered)
     expected = sorted(TOOL_PREFIX + t for t in FIXTURE_TOOLS)
-    if offered and offered != expected:
-        # Isolation failed: the agent could reach something other than the fixture web.
-        # Every score from this run would be measuring the wrong system.
+    for attempt in range(1, STARTUP_ATTEMPTS + 1):
+        with tempfile.TemporaryDirectory(prefix="ral-") as tmp:
+            cfg = Path(tmp) / "mcp.json"
+            cfg.write_text(json.dumps(mcp_config()), encoding="utf-8")
+            started = time.monotonic()
+            try:
+                proc = subprocess.run(
+                    agent_argv(system_prompt, cfg, model, max_turns, effort),
+                    input=spec["input"].strip(),
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout,
+                    cwd=tmp,
+                    env={**os.environ, "MCP_TIMEOUT": MCP_TIMEOUT_MS},
+                    check=False,
+                )
+                stdout, rc = proc.stdout, proc.returncode
+                stderr = proc.stderr
+            except subprocess.TimeoutExpired as exc:
+                stdout = (
+                    exc.stdout.decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+                )
+                rc, stderr = -1, f"timeout after {timeout}s"
+            wall = round(time.monotonic() - started, 2)
+
+        (run_dir / f"{spec['id']}.jsonl").write_text(stdout, encoding="utf-8")
+        trace = parse_stream(stdout.splitlines())
+        offered = sorted(trace.tools_offered)
+        # No init event (a timeout with no output) has no tool list to judge. An init
+        # event with no tools means the server never connected: try again.
+        if offered or not trace.model or attempt == STARTUP_ATTEMPTS:
+            break
+    if trace.model and offered != expected:
+        # Isolation failed, or the agent had no web: either way the score would be
+        # measuring the wrong system.
         raise RuntimeError(f"{spec['id']}: tool surface was {offered}, expected {expected}")
     return {
         "id": spec["id"],
@@ -386,6 +400,7 @@ def run_task(
         "model": trace.model,
         "cost_usd": trace.cost_usd,
         "wall_s": wall,
+        "startup_retries": attempt - 1,
         "num_turns": trace.num_turns,
         "steps": [
             {"tool": s.tool, "arguments": s.arguments, "error": s.error} for s in trace.steps
