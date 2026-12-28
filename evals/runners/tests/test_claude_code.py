@@ -1,7 +1,9 @@
 import json
+import subprocess
 
 import pytest
 
+from evals.runners import claude_code
 from evals.runners.claude_code import (
     TOOL_PREFIX,
     agent_argv,
@@ -205,3 +207,44 @@ def test_the_runner_refuses_an_alias_before_it_loads_anything(capsys):
         main(["--model", "sonnet"])
     assert exit_info.value.code == 2
     assert "alias" in capsys.readouterr().err
+
+
+def _canned(tools: list[str]) -> str:
+    init = {"type": "system", "subtype": "init", "tools": tools, "model": "claude-haiku-5-5"}
+    result = {"type": "result", "subtype": "success", "result": "An answer."}
+    return f"{json.dumps(init)}\n{json.dumps(result)}\n"
+
+
+def _run_with_streams(monkeypatch, tmp_path, streams: list[str]) -> tuple[dict, list[dict]]:
+    """`run_task` with `claude` replaced by canned streams, one per attempt."""
+    calls: list[dict] = []
+
+    def fake_run(argv, **kwargs):
+        calls.append(kwargs)
+        return subprocess.CompletedProcess(argv, 0, stdout=streams[len(calls) - 1], stderr="")
+
+    monkeypatch.setattr(claude_code.subprocess, "run", fake_run)
+    spec = {
+        "id": "t-1",
+        "category": "c",
+        "difficulty": "d",
+        "input": "A question?",
+        "expected": {},
+    }
+    row = claude_code.run_task(spec, "system", "haiku", 12, None, {}, tmp_path, 60)
+    return row, calls
+
+
+_CONNECTED = [claude_code.TOOL_PREFIX + t for t in claude_code.FIXTURE_TOOLS]
+
+
+def test_a_run_that_started_without_the_fixture_web_is_tried_again(monkeypatch, tmp_path):
+    row, calls = _run_with_streams(monkeypatch, tmp_path, [_canned([]), _canned(_CONNECTED)])
+    assert len(calls) == 2
+    assert row["startup_retries"] == 1
+    assert calls[0]["env"]["MCP_TIMEOUT"] == claude_code.MCP_TIMEOUT_MS
+
+
+def test_a_run_that_never_gets_the_fixture_web_is_not_scored(monkeypatch, tmp_path):
+    with pytest.raises(RuntimeError, match="tool surface"):
+        _run_with_streams(monkeypatch, tmp_path, [_canned([])] * claude_code.STARTUP_ATTEMPTS)
